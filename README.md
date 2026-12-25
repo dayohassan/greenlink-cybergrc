@@ -4,13 +4,20 @@ HIPAA compliance and security dashboard for small healthcare practices. Static s
 
 **Demo with sample data.** It has no login and saves changes only in the visitor's browser. Do not enter patient information. A production version needs real authentication and a backend before any practice data goes in.
 
-## Tabs
-- **Dashboard**: compliance score, tasks, risk, training, BAAs, updates. Every number is calculated from the lists in `js/data.js`, so the totals always agree.
-- **Controls**: 24 HIPAA Security Rule controls with citations.
-- **Risks & tasks**: risk register (likelihood × impact) and remediation tasks; tick tasks off and overdue counts update.
-- **Vendors & BAAs**, **Training**.
-- **Templates**: 20 healthcare compliance templates (Notice of Privacy Practices, BAA, risk analysis, breach notification, incident response, access control, MFA, sanctions, training attestation, contingency plan, media disposal, encryption, audit log review, acceptable use/BYOD, right of access form, authorization form, minimum necessary, confidentiality agreement, vendor security questionnaire). Fill in practice details once; download as Word or Markdown, or print.
-- **Updates**: HIPAA regulatory changes and actively exploited vulnerabilities.
+## What it does
+- **Dashboard**: compliance score, audit readiness, risk level, tasks, records requests, a "next steps" checklist ordered by OCR enforcement priority, alerts that match your systems, and every upcoming deadline.
+- **Risk analysis**: list each system that holds ePHI and answer plain-language questions. "No" and "Unsure" answers become risks, set the matching controls, and the software you list is checked against live vulnerability alerts. Dated sign-off; changes after sign-off are flagged.
+- **Controls**: 26 HIPAA controls, mostly calculated from your data, mapped to the 10 essential HHS Cybersecurity Performance Goals.
+- **Risks & tasks**: one register combining risk analysis, vendors, workforce, records requests and security alerts; one click turns a risk into a task.
+- **Vendors & BAAs**, **Workforce**: editable inventories with renewal and training dates.
+- **Access requests**: patient records requests with the 30-day deadline and written extensions.
+- **Incidents**: four-factor breach assessment and notification deadlines.
+- **Templates**: 22 healthcare compliance templates; download as Word or Markdown.
+- **Updates**: HIPAA rule changes and actively exploited vulnerabilities.
+- **Audit report**: the documents OCR asks for, evidence on file and gaps; print to PDF.
+- **Settings**: practice details, export/import backup, sample or empty workspace.
+
+See [docs/competitive-gaps.md](docs/competitive-gaps.md) for the competitor research behind these features and the roadmap.
 
 ## Update feeds
 `scripts/update-feeds.mjs` pulls:

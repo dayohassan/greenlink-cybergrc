@@ -461,5 +461,50 @@ Sent by **[Practice Name]** to: ______________________ Date: __________
 10. Security contact name, email and phone: ______________________
 
 Reviewed by: ______________ Decision: [ ] Approved [ ] Approved with conditions [ ] Rejected`
+},
+{
+id: "tracking", title: "Website Tracking Technology Policy & Inventory", category: "Privacy Rule", rule: "privacy",
+cfr: ["45 CFR 164.502(a)", "45 CFR 164.514"], lastReviewed: "2026-06-01",
+summary: "Controls analytics and advertising pixels on the website, booking pages, portal and forms, a fast-growing source of OCR action and class-action lawsuits.",
+body: `# Website Tracking Technology Policy
+**[Practice Name]** · Owner: [Privacy Officer]
+
+## Rules
+- No third-party tracking pixels, session recorders or advertising tags on pages where patients log in, book appointments, pay bills or fill in forms (including the patient portal).
+- Analytics on public pages may only be used with a vendor that signs a BAA, or in a configuration that sends no identifiers or health information.
+- New scripts are approved by [Privacy Officer] before they are added. Website vendors may not add scripts without approval.
+- The inventory below is reviewed every 6 months and after any website redesign.
+
+## Inventory
+| Page or form | Script / vendor | Purpose | Collects identifiers? | BAA? | Decision |
+|---|---|---|---|---|---|
+| Home page | | | | | |
+| Online booking | | | | | |
+| Patient portal | | | | | |
+| Contact / intake form | | | | | |
+
+## How to check
+Open each page in a browser, view the page source or use the browser's developer tools (Network tab), and list every outside domain the page sends data to.`
+},
+{
+id: "access-procedure", title: "Right of Access Procedure & Request Log", category: "Privacy Rule", rule: "privacy",
+cfr: ["45 CFR 164.524"], lastReviewed: "2026-06-01",
+summary: "Step-by-step process so no records request is lost. Right of access failures are OCR's most frequent enforcement action.",
+body: `# Right of Access Procedure
+**[Practice Name]** · Owner: [Privacy Officer]
+
+## Steps
+1. Any staff member who receives a request (in person, phone, mail, portal or email) logs it the same day with a request number. Verbal requests are logged too.
+2. Verify the identity of the patient or their personal representative.
+3. Provide the records in the form and format requested if readily producible, including electronic copies.
+4. Respond within 30 calendar days. One 30-day extension is allowed only with written notice to the patient, before day 30, giving the reason and the new date.
+5. Charge no more than a reasonable, cost-based fee, and tell the patient the fee in advance.
+6. A denial must be in writing, give the reason, and explain review and complaint rights.
+7. Record the date fulfilled. Keep the log for 6 years.
+
+## Request log
+| Request # | Date received | How received | Format | Due (30 days) | Extended to | Fulfilled |
+|---|---|---|---|---|---|---|
+| | | | | | | |`
 }
 ];
