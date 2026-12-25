@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Greenlink CyberGRC · HIPAA compliance dashboard</title>
+<meta name="description" content="HIPAA compliance and security dashboard for small healthcare practices, with a healthcare compliance template library and live regulatory and vulnerability updates.">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="demo">Demo with sample data. Do not enter patient information (PHI). Changes are saved only in this browser.</div>
+<header class="top">
+  <div class="brand"><span class="logo">G</span><div><b>Greenlink CyberGRC</b><small id="practice"></small></div></div>
+  <div class="meta"><span id="today"></span><button class="btn ghost small" id="reset">Reset sample data</button></div>
+</header>
+<nav class="tabs" aria-label="Sections">
+  <a href="#dashboard">Dashboard</a>
+  <a href="#controls">Controls</a>
+  <a href="#risks">Risks &amp; tasks</a>
+  <a href="#vendors">Vendors &amp; BAAs</a>
+  <a href="#training">Training</a>
+  <a href="#templates">Templates <span id="tbadge" class="count"></span></a>
+  <a href="#updates">Updates</a>
+</nav>
+<main id="view"></main>
+<footer>Greenlink CyberGRC · Sources: Federal Register API, CISA KEV catalog · Not legal advice</footer>
+<script src="js/data.js"></script>
+<script src="js/templates.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

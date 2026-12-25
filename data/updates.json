@@ -1,0 +1,278 @@
+{
+  "fetchedAt": "2026-12-25T21:10:43.050Z",
+  "sources": {
+    "regulatory": "Federal Register API, documents affecting 45 CFR Parts 160 and 164 (HIPAA)",
+    "security": "CISA Known Exploited Vulnerabilities catalog, last 120 days, products common in medical practices"
+  },
+  "kevCatalogVersion": "2026.12.23",
+  "regulatory": [
+    {
+      "id": "2026-23429",
+      "title": "HIPAA Privacy Rule: Changes To Support Coordinated Care and Individual Engagement and Reduce Regulatory Burdens",
+      "type": "Rule",
+      "date": "2026-11-19",
+      "effective": null,
+      "commentsClose": null,
+      "url": "https://www.federalregister.gov/documents/2026/11/19/2026-23429/hipaa-privacy-rule-changes-to-support-coordinated-care-and-individual-engagement-and-reduce",
+      "abstract": "The Department of Health and Human Services (HHS or \"Department\") is issuing this final rule to modify the Standards for Privacy of Individually Identifiable Health Information (\"Privacy Rule\") under the Health Insurance Portability and Accountability Act of 1996 (HIPAA) and the Health Information Technology for Economic and Clinical Health (HITECH) Act. These modifications address standards that may impede the natio…",
+      "affects": [
+        "privacy"
+      ]
+    },
+    {
+      "id": "2026-00561",
+      "title": "Tribal Consultation on Proposed Modifications to the HIPAA Privacy Rule",
+      "type": "Proposed Rule",
+      "date": "2026-01-14",
+      "effective": null,
+      "commentsClose": null,
+      "url": "https://www.federalregister.gov/documents/2026/01/14/2026-00561/tribal-consultation-on-proposed-modifications-to-the-hipaa-privacy-rule",
+      "abstract": "The U.S. Department of Health and Human Services will conduct a virtual Tribal consultation on the proposed rule \"Modifications to the HIPAA Privacy Rule to Support, and Remove Barriers to, Coordinated Care and Individual Engagement.\"",
+      "affects": [
+        "privacy"
+      ]
+    },
+    {
+      "id": "2024-30983",
+      "title": "HIPAA Security Rule To Strengthen the Cybersecurity of Electronic Protected Health Information",
+      "type": "Proposed Rule",
+      "date": "2025-01-06",
+      "effective": null,
+      "commentsClose": null,
+      "url": "https://www.federalregister.gov/documents/2025/01/06/2024-30983/hipaa-security-rule-to-strengthen-the-cybersecurity-of-electronic-protected-health-information",
+      "abstract": "The Department of Health and Human Services (HHS or \"Department\") is issuing this notice of proposed rulemaking (NPRM) to solicit comment on its proposal to modify the Security Standards for the Protection of Electronic Protected Health Information (\"Security Rule\") under HIPAA and the HITECH Act. The proposed modifications would revise existing standards to better protect the confidentiality, integrity, and availabi…",
+      "affects": [
+        "security"
+      ]
+    },
+    {
+      "id": "2024-08503",
+      "title": "HIPAA Privacy Rule To Support Reproductive Health Care Privacy",
+      "type": "Rule",
+      "date": "2024-04-26",
+      "effective": null,
+      "commentsClose": null,
+      "url": "https://www.federalregister.gov/documents/2024/04/26/2024-08503/hipaa-privacy-rule-to-support-reproductive-health-care-privacy",
+      "abstract": "The Department of Health and Human Services (HHS or \"Department\") is issuing this final rule to modify the Standards for Privacy of Individually Identifiable Health Information (\"Privacy Rule\") under HIPAA and the HITECH Act.",
+      "affects": [
+        "privacy"
+      ]
+    },
+    {
+      "id": "2023-07824",
+      "title": "Notice of Expiration of Certain Notifications of Enforcement Discretion Issued in Response to the COVID-19 Nationwide Public Health Emergency",
+      "type": "Rule",
+      "date": "2023-04-13",
+      "effective": null,
+      "commentsClose": null,
+      "url": "https://www.federalregister.gov/documents/2023/04/13/2023-07824/notice-of-expiration-of-certain-notifications-of-enforcement-discretion-issued-in-response-to-the",
+      "abstract": "This document is to inform the public that four Notifications of Enforcement Discretion issued by HHS OCR regarding how the Privacy, Security, and Breach Notification Rules will be applied to certain violations during the COVID-19 nationwide public health emergency will expire upon expiration of the COVID-19 PHE.",
+      "affects": [
+        "breach"
+      ]
+    },
+    {
+      "id": "2022-25784",
+      "title": "Confidentiality of Substance Use Disorder (SUD) Patient Records",
+      "type": "Proposed Rule",
+      "date": "2022-12-02",
+      "effective": null,
+      "commentsClose": null,
+      "url": "https://www.federalregister.gov/documents/2022/12/02/2022-25784/confidentiality-of-substance-use-disorder-sud-patient-records",
+      "abstract": "HHS is issuing this notice of proposed rulemaking to solicit public comment on its proposal to modify its regulations to implement section 3221 of the Coronavirus Aid, Relief, and Economic Security (CARES) Act.",
+      "affects": []
+    }
+  ],
+  "security": [
+    {
+      "cve": "CVE-2026-145459",
+      "added": "2026-12-22",
+      "vendor": "Apple",
+      "product": "iOS and iPadOS",
+      "name": "Apple iOS and iPadOS SQL Injection Vulnerability",
+      "description": "Apple iOS and iPadOS contain a SQL injection vulnerability in MobileBackup in which processing a maliciously crafted SQLite database during backup may lead to arbitrary code execution.",
+      "ransomware": false,
+      "link": "https://support.apple.com/en-us/150281"
+    },
+    {
+      "cve": "CVE-2026-58073",
+      "added": "2026-12-16",
+      "vendor": "Veeam",
+      "product": "Service Provider Console",
+      "name": "Veeam Service Provider Console Authentication Bypass Vulnerability",
+      "description": "Veeam Service Provider Console contains an authentication bypass vulnerability that could allow an unauthenticated attacker to impersonate a managed agent and obtain that agent's credentials.",
+      "ransomware": false,
+      "link": "https://www.veeam.com/kb4893"
+    },
+    {
+      "cve": "CVE-2026-58072",
+      "added": "2026-12-16",
+      "vendor": "Veeam",
+      "product": "Service Provider Console",
+      "name": "Veeam Service Provider Console Path Traversal Vulnerability",
+      "description": "Veeam Service Provider Console contains a path traversal vulnerability that could allow an attacker to write arbitrary files to the management server, potentially resulting in remote code execution.",
+      "ransomware": false,
+      "link": "https://www.veeam.com/kb4893"
+    },
+    {
+      "cve": "CVE-2026-145705",
+      "added": "2026-12-16",
+      "vendor": "Microsoft",
+      "product": "Windows",
+      "name": "Microsoft Windows Out-of-bounds Read Vulnerability",
+      "description": "Microsoft Windows contains an out-of-bounds read vulnerability in HTTP.sys that allows an unauthenticated remote attacker to disclose sensitive memory by sending crafted HTTP requests.",
+      "ransomware": false,
+      "link": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-145705"
+    },
+    {
+      "cve": "CVE-2026-142383",
+      "added": "2026-12-16",
+      "vendor": "Fortinet",
+      "product": "FortiWeb",
+      "name": "Fortinet FortiWeb Path Traversal Vulnerability",
+      "description": "Fortinet FortiWeb contains a path traversal vulnerability in the GUI that may allow an unauthenticated remote attacker to bypass authentication and execute requests as an administrator.",
+      "ransomware": false,
+      "link": "https://www.fortiguard.com/psirt/FG-IR-26-280"
+    },
+    {
+      "cve": "CVE-2026-131524",
+      "added": "2026-12-16",
+      "vendor": "Cisco",
+      "product": "Secure Firewall ASA and FTD Software",
+      "name": "Cisco Secure Firewall ASA and FTD Software Heap-based Buffer Overflow Vulnerability",
+      "description": "Cisco Secure Firewall ASA Software and Secure Firewall FTD Software contain a heap-based buffer overflow vulnerability that could allow an unauthenticated, remote attacker to execute arbitrary code on an affected device.",
+      "ransomware": false,
+      "link": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-asaftd-vpn-rce-r4rHZ4QV"
+    },
+    {
+      "cve": "CVE-2024-3157",
+      "added": "2026-12-16",
+      "vendor": "Google",
+      "product": "Chromium",
+      "name": "Google Chromium Out-of-Bounds Write Vulnerability",
+      "description": "Google Chromium contains an out-of-bounds write vulnerability in the Compositing component. This could affect multiple browsers that use Chromium, including Google Chrome and Microsoft Edge.",
+      "ransomware": false,
+      "link": "https://chromereleases.googleblog.com/2024/04/stable-channel-update-for-desktop_10.html"
+    },
+    {
+      "cve": "CVE-2022-0342",
+      "added": "2026-12-16",
+      "vendor": "Zyxel",
+      "product": "Multiple Firewalls",
+      "name": "Zyxel Multiple Firewalls Improper Authentication Vulnerability",
+      "description": "Zyxel USG/ZyWALL, USG FLEX, ATP, VPN, and NSG series firewalls contain an improper authentication vulnerability that could allow an unauthenticated remote attacker to obtain administrative access.",
+      "ransomware": false,
+      "link": "https://www.zyxel.com/support/Zyxel-security-advisory-for-authentication-bypass-vulnerability-of-firewalls.shtml"
+    },
+    {
+      "cve": "CVE-2026-123903",
+      "added": "2026-12-15",
+      "vendor": "Broadcom",
+      "product": "VMware vCenter Server",
+      "name": "Broadcom VMware vCenter Server Improper Authentication Vulnerability",
+      "description": "Broadcom VMware vCenter Server contains an improper authentication vulnerability in VMware Directory Service that could allow administrator account creation by an unauthenticated remote attacker.",
+      "ransomware": false,
+      "link": "https://support.broadcom.com/web/ecx/support-content-notification/-/external/content/SecurityAdvisories/0/39626"
+    },
+    {
+      "cve": "CVE-2026-147577",
+      "added": "2026-12-10",
+      "vendor": "Fortinet",
+      "product": "FortiAnalyzer and FortiManager",
+      "name": "Fortinet FortiAnalyzer and FortiManager Improper Authentication Vulnerability",
+      "description": "Fortinet FortiAnalyzer and FortiManager contain an improper authentication vulnerability that allows an unauthenticated attacker to execute administrative commands via crafted HTTP or HTTPS requests.",
+      "ransomware": false,
+      "link": "https://www.fortiguard.com/psirt/FG-IR-26-290"
+    },
+    {
+      "cve": "CVE-2026-105519",
+      "added": "2026-12-10",
+      "vendor": "Microsoft",
+      "product": "Windows",
+      "name": "Microsoft Windows IIS Improper Resolution of Path Equivalence Vulnerability",
+      "description": "Microsoft Windows Internet Information Services (IIS) contains an improper resolution of path equivalence vulnerability that allows an unauthenticated attacker to execute code over a network.",
+      "ransomware": false,
+      "link": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-105519"
+    },
+    {
+      "cve": "CVE-2026-0342",
+      "added": "2026-12-10",
+      "vendor": "Palo Alto Networks",
+      "product": "PAN-OS",
+      "name": "Palo Alto PAN-OS Improper Verification of Cryptographic Signature Vulnerability",
+      "description": "Palo Alto Networks PAN-OS contains an improper verification of cryptographic signature vulnerability in SAML authentication that allows an unauthenticated attacker to cause a denial of service.",
+      "ransomware": false,
+      "link": "https://security.paloaltonetworks.com/CVE-2026-0342"
+    },
+    {
+      "cve": "CVE-2026-142748",
+      "added": "2026-12-09",
+      "vendor": "Microsoft",
+      "product": ".NET Framework",
+      "name": "Microsoft .NET Framework Code Injection Vulnerability",
+      "description": "Microsoft .NET Framework contains a code injection vulnerability in the ASP.NET dynamic compilation pipeline that allows an unauthenticated attacker to execute arbitrary code via a specially crafted HTTP request.",
+      "ransomware": true,
+      "link": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-142748"
+    },
+    {
+      "cve": "CVE-2026-131530",
+      "added": "2026-12-09",
+      "vendor": "Cisco",
+      "product": "Secure Email Gateway",
+      "name": "Cisco Secure Email Gateway Code Injection Vulnerability",
+      "description": "Cisco AsyncOS Software for Cisco Secure Email Gateway contains a vulnerability where an unauthenticated remote attacker can send a crafted email that may result in root-level command execution.",
+      "ransomware": false,
+      "link": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-esa-code-inj-8zUTerfW"
+    },
+    {
+      "cve": "CVE-2026-145693",
+      "added": "2026-12-07",
+      "vendor": "Microsoft",
+      "product": "Exchange Server",
+      "name": "Microsoft Exchange Server Cross-site Scripting Vulnerability",
+      "description": "Microsoft Exchange Server contains a cross-site scripting vulnerability in Outlook on the web. A crafted email viewed in OWA can execute attacker-controlled script, allowing the attacker to read or send mail as that user.",
+      "ransomware": false,
+      "link": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-145693"
+    },
+    {
+      "cve": "CVE-2024-10441",
+      "added": "2026-11-18",
+      "vendor": "Synology",
+      "product": "DiskStation Manager (DSM)",
+      "name": "Synology DiskStation Manager Improper Encoding or Escaping of Output Vulnerability",
+      "description": "Synology DSM contains an improper encoding or escaping of output vulnerability that could allow a remote attacker to execute arbitrary code.",
+      "ransomware": true,
+      "link": "https://www.synology.com/zh-tw/security/advisory/Synology_SA_24_20"
+    },
+    {
+      "cve": "CVE-2026-125350",
+      "added": "2026-11-10",
+      "vendor": "Google",
+      "product": "Chromium",
+      "name": "Google Chromium Use-After-Free Vulnerability",
+      "description": "Google Chromium contains a use-after-free vulnerability in the XML component that could allow a remote attacker to execute arbitrary code inside the sandbox via a crafted webpage. Affects Chrome, Edge and other Chromium browsers.",
+      "ransomware": false,
+      "link": "https://chromereleases.googleblog.com/2026/11/stable-channel-update-for-desktop_018223192.html"
+    },
+    {
+      "cve": "CVE-2026-124194",
+      "added": "2026-11-10",
+      "vendor": "Microsoft",
+      "product": "Office",
+      "name": "Microsoft Office Outlook Missing User Interaction for Potentially Unsafe Action Vulnerability",
+      "description": "Microsoft Office Outlook contains a missing user interaction for potentially unsafe action vulnerability that allows an unauthorized attacker to perform spoofing over a network.",
+      "ransomware": false,
+      "link": "https://msrc.microsoft.com/update-guide/en-US/vulnerability/CVE-2026-124194"
+    },
+    {
+      "cve": "CVE-2026-19868",
+      "added": "2026-11-06",
+      "vendor": "SonicWall",
+      "product": "SonicOS SSLVPN",
+      "name": "SonicWall SonicOS SSLVPN Use of Single-factor Authentication Vulnerability",
+      "description": "SonicWall SonicOS SSLVPN contains a vulnerability that may allow a user with valid credentials to bypass SAML authentication controls, including SAML-enforced multi-factor authentication (MFA).",
+      "ransomware": false,
+      "link": "https://psirt.global.sonicwall.com/vuln-detail/SNWLID-2026-0014"
+    }
+  ]
+}
