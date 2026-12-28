@@ -1,10 +1,10 @@
 {
-  "fetchedAt": "2026-12-26T16:50:35.243Z",
+  "fetchedAt": "2026-12-28T21:28:45.938Z",
   "sources": {
     "regulatory": "Federal Register API, documents affecting 45 CFR Parts 160 and 164 (HIPAA)",
     "security": "CISA Known Exploited Vulnerabilities catalog, last 120 days, products common in medical practices"
   },
-  "kevCatalogVersion": "2026.12.23",
+  "kevCatalogVersion": "2026.12.28",
   "regulatory": [
     {
       "id": "2026-23429",
@@ -191,6 +191,16 @@
     }
   ],
   "security": [
+    {
+      "cve": "CVE-2026-152654",
+      "added": "2026-12-28",
+      "vendor": "SonicWall",
+      "product": "SMA1000 Appliances",
+      "name": "SonicWall SMA1000 Appliances Authentication Bypass Using an Alternate Path or Channel Vulnerability",
+      "description": "SonicWall SMA1000 Appliances contain an authentication bypass using an alternate path or channel in the management console REST API vulnerability. A remote unauthenticated attacker with access to the management interface can read appliance configuration and modify security-relevant settings; when SSH is reachable, exploitation may enable takeover of the underlying operating system.",
+      "ransomware": false,
+      "link": "https://psirt.global.sonicwall.com/vuln-detail/SNWLID-2026-0024"
+    },
     {
       "cve": "CVE-2026-145459",
       "added": "2026-12-22",
@@ -580,16 +590,6 @@
       "description": "Ivanti Connect Secure contains a missing authentication for critical function vulnerability that could allow a local authenticated attacker to escalate their privileges. This vulnerability can be chained with CVE-2026-104935 and CVE-2026-118527.",
       "ransomware": false,
       "link": "https://hub.ivanti.com/s/article/Security-Advisory-Ivanti-Connect-Secure-CVE-2026-104935?language=en_US"
-    },
-    {
-      "cve": "CVE-2026-76418",
-      "added": "2026-10-29",
-      "vendor": "Cisco",
-      "product": "Secure Firewall ASA Software and Cisco Secure FTD Software",
-      "name": "Cisco Secure Firewall ASA Software and Cisco Secure FTD Software Unchecked Return Value to NULL Pointer Dereference Vulnerability",
-      "description": "Cisco Secure Firewall ASA Software and Cisco Secure FTD Software contains an unchecked return value to NULL pointer dereference vulnerability that could allow an unauthenticated, remote attacker to cause the device to reload unexpectedly, resulting in a denial of service (DoS) condition.",
-      "ransomware": false,
-      "link": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-asaftd-tunnel-dos-s6mgkb75"
     }
   ]
 }
