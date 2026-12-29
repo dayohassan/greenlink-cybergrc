@@ -41,7 +41,7 @@ Research date: December 2026. Sources are listed at the end. Vendor pricing and 
 
 ## Still missing (roadmap)
 Competitors include these, and Greenlink does not yet:
-- **Real accounts, roles and a secure backend.** Required before any practice uses it. The demo stores data in the browser only.
+- **Hosted service with a BAA.** Accounts, roles, two-step sign-in and a shared workspace now work through Supabase ([setup](login-setup.md)), but storing PHI would need a paid Supabase plan with a BAA.
 - **Integrations** that pull MFA, device and encryption status automatically (Microsoft 365, Google Workspace, device management).
 - **Staff training delivery** (videos, quizzes, certificates). Acknowledgment dates are tracked, but staff can't sign in to acknowledge yet.
 - **OIG / state exclusion screening** of staff and vendors (LEIE).

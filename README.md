@@ -2,7 +2,7 @@
 
 HIPAA compliance and security program for small clinics, community hospitals and large health systems. Static site (HTML, CSS, vanilla JS), hosted on GitHub Pages.
 
-**Demo with sample data.** It has no login and saves changes only in the visitor's browser. Do not enter patient information. A production version needs real authentication and a backend before any organization's data goes in.
+**Demo with sample data** until sign-in is connected (see below). Do not enter patient information.
 
 ## Built for any size
 A three-step setup picks the organization's size, names the Privacy and Security Officers, and starts with sample data or an empty workspace. Size sets the schedules and depth:
@@ -34,6 +34,13 @@ The dashboard scores 11 program areas, each with one line saying what to fix nex
 Also: **risk analysis** by system (answers set controls and match vulnerability alerts), one **risk register** with one-click remediation tasks, **25 templates** (including AI acceptable use, third-party remote access and a tabletop exercise kit) that fill in your details and are flagged when a new final rule is published, and **backup export/import**.
 
 See [docs/competitive-gaps.md](docs/competitive-gaps.md) for the competitor research behind these features and the roadmap.
+
+## Sign-in (optional)
+With `js/config.js` empty, the site is a browser-only demo. Connect a free Supabase project ([setup guide](docs/login-setup.md), about 15 minutes) to get:
+- accounts with email confirmation, password reset and optional or required **two-step sign-in** (authenticator app)
+- organizations with **roles**: Admin, Privacy Officer, Security Officer, Viewer (read only)
+- one shared workspace per organization, protected by database rules (`docs/supabase-setup.sql`), with save-conflict detection
+- invitations, an activity log, and automatic sign-out after 15 minutes without activity
 
 ## Update feeds
 `scripts/update-feeds.mjs` pulls:

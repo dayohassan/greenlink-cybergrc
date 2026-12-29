@@ -115,3 +115,25 @@ details.good summary{cursor:pointer;font-weight:600;color:var(--g)}details.good 
 @media (max-width:900px){.menu{display:inline-block}nav.side{position:fixed;z-index:20;left:0;top:0;transform:translateX(-100%);transition:transform .2s;box-shadow:2px 0 12px rgba(0,0,0,.15)}
   body.nav-open nav.side{transform:none}main{padding:16px}.q{flex-direction:column;align-items:flex-start}}
 @media print{nav.side,.menu,details.good,.pscore{display:none!important}}
+
+/* sign-in */
+body.is-auth nav.side,body.is-auth .meta{display:none}
+.auth{min-height:60vh;display:grid;place-items:start center;padding-top:4vh}
+.auth-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:28px 32px;width:min(520px,100%);box-shadow:0 4px 24px rgba(0,0,0,.05)}
+.auth-card h1{font-size:1.45rem}.auth-card h2{margin-top:18px}
+.auth-form{display:flex;flex-direction:column;gap:12px}
+.auth-form label,form.inline label{display:flex;flex-direction:column;font-size:.85rem;color:var(--mut)}
+.auth-form input,.form input[type=password],.form input[type=email]{font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:8px;color:var(--ink)}
+.auth-form .btn.big{margin-top:6px}
+.auth-foot{margin-top:18px;padding-top:14px;border-top:1px solid var(--line);font-size:.9rem;color:var(--mut)}
+.authmsg:empty{display:none}.authmsg{padding:8px 12px;border-radius:8px;font-size:.9rem}
+.authmsg.bad{background:var(--redbg);color:var(--red)}.authmsg.ok{background:var(--g2);color:var(--g)}.authmsg.warn{background:var(--ambbg);color:var(--amb)}
+.authbanner{background:var(--ambbg);color:var(--ink);text-align:center;padding:12px 16px;border:1px solid #f0d9a8;border-radius:10px;position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:30;box-shadow:0 6px 24px rgba(0,0,0,.15);max-width:92vw}
+.authbanner[hidden]{display:none}
+.userchip{font-size:.85rem;background:var(--bg);border:1px solid var(--line);border-radius:99px;padding:3px 10px;max-width:280px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.savestate{font-size:.8rem}.savestate.ok{color:var(--g)}.savestate.bad{color:var(--red);font-weight:700}
+.enroll{display:flex;gap:18px;flex-wrap:wrap;align-items:flex-start}.enroll img{border:1px solid var(--line);border-radius:8px;background:#fff}
+code.secret{display:block;word-break:break-all;background:var(--bg);padding:6px 8px;border-radius:6px;margin-bottom:10px}
+.card h3{font-size:.95rem;margin:18px 0 6px}
+body.readonly [data-add],body.readonly .row-actions,body.readonly [data-risktask],body.readonly [data-addev],body.readonly [data-tpreview],body.readonly [data-trained],body.readonly [data-ack],body.readonly [data-fulfil],body.readonly [data-assess],body.readonly [data-vfix],body.readonly [data-kevfix],body.readonly [data-kevaccept],body.readonly [data-kev],body.readonly [data-adopt],body.readonly form[data-sign],body.readonly form[data-prepared],body.readonly form[data-irteam] .actions{display:none!important}
+@media (max-width:700px){.userchip{display:none}.meta{flex-wrap:wrap}}

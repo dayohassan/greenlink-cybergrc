@@ -1,5 +1,6 @@
-(() => {
+window.startGreenlink = (backend) => {
   "use strict";
+  const CLOUD = !!backend, RO = CLOUD && backend.role === "viewer", ADMIN = !CLOUD || backend.role === "admin";
   const S = window.SEED, T = window.TEMPLATES, Q = window.QUESTIONS, TYPES = window.ASSET_TYPES;
   const STORE = "greenlink-grc-v3", OLD = "greenlink-grc-v2";
   const DAY = 864e5;
@@ -59,7 +60,8 @@
       adopted: {}, details: {}, prepared: null, ...newCollections() };
   }
   let state;
-  try {
+  if (CLOUD) state = backend.data && backend.data.v === 3 ? backend.data : { ...seedState(), details: { practice: backend.org.name } };
+  else try {
     state = JSON.parse(localStorage.getItem(STORE));
     if (!state || state.v !== 3) {
       const old = JSON.parse(localStorage.getItem(OLD) || "null");
@@ -69,7 +71,7 @@
         : seedState();
     }
   } catch { state = seedState(); }
-  const save = () => localStorage.setItem(STORE, JSON.stringify(state));
+  const save = () => { if (CLOUD) { if (!RO) backend.queueSave(state); } else localStorage.setItem(STORE, JSON.stringify(state)); };
   let updates = { regulatory: [], security: [], fetchedAt: null, error: null };
   const ui = { editing: null, onlyMine: true, assessing: null };
 
@@ -504,6 +506,10 @@
 
   /* ================= views ================= */
   const views = {
+    waiting() {
+      return `<div class="setup"><h1>Almost ready</h1><p class="lead">An admin at ${esc(backend.org.name)} needs to finish setting up the workspace. Check back soon.</p></div>`;
+    },
+
     setup() {
       const cur = state.profile.size || "medium";
       return `<div class="setup"><h1>Welcome to Greenlink CyberGRC</h1>
@@ -513,12 +519,12 @@
         <div class="sizes">${Object.entries(window.SIZES).map(([k, s]) => `<label class="size ${k === cur ? "on" : ""}"><input type="radio" name="size" value="${k}" ${k === cur ? "checked" : ""}><b>${s.label}</b><span>${esc(s.who)}</span>
           <small>Vendor access reviews every ${s.tpReview} days · phishing tests every ${s.phish} days · tabletop exercise every ${s.tabletop} days${s.enhanced ? " · essential + enhanced HHS goals" : " · essential HHS goals"}</small></label>`).join("")}</div>
         <h2>2. Who is responsible?</h2>
-        <div class="form"><label>Organization name<input name="practice" placeholder="e.g. Riverside Community Hospital"></label><label>Privacy Officer<input name="privacy"></label><label>Security Officer<input name="security"></label></div>
+        <div class="form"><label>Organization name<input name="practice" value="${esc(state.details.practice || "")}" placeholder="e.g. Riverside Community Hospital"></label><label>Privacy Officer<input name="privacy"></label><label>Security Officer<input name="security"></label></div>
         <h2>3. How do you want to start?</h2>
         <div class="sizes two"><label class="size on"><input type="radio" name="start" value="sample" checked><b>Explore with sample data</b><span>A filled-in example hospital so you can see how everything works. Clear it when you're ready.</span></label>
           <label class="size"><input type="radio" name="start" value="empty"><b>Start with my own organization</b><span>An empty workspace. You'll be guided to list your systems first.</span></label></div>
         <div class="actions"><button class="btn big">Start</button></div>
-        <p class="note">This is a browser-only demo with no login. Don't enter patient information.</p>
+        <p class="note">${CLOUD ? "Everyone in your organization will see this workspace. Don't enter patient information unless your Supabase plan includes a signed BAA." : "This is a browser-only demo with no login. Don't enter patient information."}</p>
       </form></div>`;
     },
 
@@ -674,7 +680,7 @@
     audit(m) {
       return `${head("Audit preparation & evidence", m, "audit", `The documents OCR typically asks for in an investigation or audit. An item is <b>Ready</b> when your records meet the requirement <i>and</i> a dated document from the last 12 months is on file. Record where each document is kept (a folder path or link), then print or save the binder as PDF.`,
         ["Every item Ready, with evidence dated in the last 12 months", "Each document has an owner who keeps it current", "A dated, signed copy of this summary kept for 6 years"])}
-      <div class="actions noprint"><button class="btn" onclick="print()">Print / save as PDF</button>
+      <div class="actions noprint"><span class="ro-ok"><button class="btn" onclick="print()">Print / save as PDF</button></span>
         <form class="form inline" data-prepared><label>Prepared by<input name="by" value="${esc(state.prepared?.by || state.details.privacy || "")}" required></label><button class="btn ghost">Record sign-off</button></form></div>
       ${form("evidence")}
       <article class="doc report"><h2>${esc(orgName())}: HIPAA compliance evidence summary</h2>
@@ -692,7 +698,7 @@
       const cats = [...new Set(T.map((t) => t.category))];
       return `${head("Compliance templates", m, null, `${T.length} templates healthcare organizations use most. Your <a href="#settings">organization details</a> fill in automatically. Mark each one adopted once it is customized and in use; the audit report tracks them. Templates are flagged when a newer final rule is published.`)}
       <p class="note">Templates are a starting point, not legal advice. Review them for your organization and state law.</p>
-      <div class="filters"><input id="tsearch" type="search" placeholder="Search templates…" aria-label="Search templates"></div>
+      <div class="filters ro-ok"><input id="tsearch" type="search" placeholder="Search templates…" aria-label="Search templates"></div>
       ${cats.map((c) => `<h2 class="section">${esc(c)}</h2><div class="tgrid">${m.tmpl.filter((t) => t.category === c).map((t) => `<a class="tcard" href="#templates/${t.id}" data-search="${esc((t.title + " " + t.summary + " " + t.cfr.join(" ")).toLowerCase())}">
         <div class="thead"><b>${esc(t.title)}</b>${t.reviewBecause.length ? badge("review", "Review recommended") : state.adopted[t.id] ? badge("pass", "Adopted") : ""}</div><p>${esc(t.summary)}</p><small>${esc(t.cfr.join(" · "))}</small></a>`).join("")}</div>`).join("")}`;
     },
@@ -700,8 +706,8 @@
     updates(m) {
       const list = ui.onlyMine ? m.mine : m.alerts;
       return `${head("Compliance & security updates", m, null, "Two public feeds, refreshed daily: the <b>Federal Register API</b> for changes to the HIPAA rules, and <b>CISA's Known Exploited Vulnerabilities</b> catalog, matched against the software in your risk analysis. Matches appear on the Vulnerabilities page with fix deadlines.")}
-      <p class="muted">${feedTime()}${updates.kevCatalogVersion ? ` · CISA catalog ${esc(updates.kevCatalogVersion)}` : ""} <button class="btn small" id="live">Check Federal Register now</button> <span id="livemsg"></span></p>
-      ${card(`Actively exploited vulnerabilities <label class="chk inline"><input type="checkbox" id="onlymine" ${ui.onlyMine ? "checked" : ""}> Only ones that match my systems (${m.mine.length} of ${m.alerts.length})</label>`, list.length ? `<ul class="feed">${list.map((s) => `<li>
+      <p class="muted">${feedTime()}${updates.kevCatalogVersion ? ` · CISA catalog ${esc(updates.kevCatalogVersion)}` : ""} <span class="ro-ok"><button class="btn small" id="live">Check Federal Register now</button></span> <span id="livemsg"></span></p>
+      ${card(`Actively exploited vulnerabilities <label class="chk inline ro-ok"><input type="checkbox" id="onlymine" ${ui.onlyMine ? "checked" : ""}> Only ones that match my systems (${m.mine.length} of ${m.alerts.length})</label>`, list.length ? `<ul class="feed">${list.map((s) => `<li>
         <div class="fhead">${s.ransomware ? badge("fail", "Ransomware") : ""} ${s.matches.length ? badge("review", "Matches your systems") : ""} <b>${esc(s.vendor)} ${esc(s.product)}</b> <small>${esc(s.cve)} · added ${fmt(s.added)}</small></div>
         <p>${esc(s.description)}</p>${s.matches.length ? `<p class="affected">Found in: ${esc(s.matches.join("; "))}</p>` : ""}
         <div class="actions"><a href="${safeUrl(s.link)}" target="_blank" rel="noopener">Vendor advisory</a>${s.matches.length ? ` <a href="#vulns">Track on Vulnerabilities →</a>` : ""}</div></li>`).join("")}</ul>` : empty(ui.onlyMine ? "No alerts match the software listed in your risk analysis. Untick the box to see all alerts." : "No alerts loaded."))}
@@ -713,16 +719,17 @@
     settings(m) {
       const d = state.details, cur = state.profile.size;
       return `<h1>Settings</h1>
+      ${CLOUD ? `<div id="cloud-account" class="ro-ok"></div>${ADMIN ? `<div id="cloud-users"></div>` : ""}` : card("Sign-in", `<p>Sign-in isn't connected, so this is a browser-only demo. To give each person their own login with roles and a shared workspace for your organization, follow <a href="https://github.com/dayohassan/greenlink-cybergrc/blob/main/docs/login-setup.md" target="_blank" rel="noopener">the login setup guide</a>.</p>`)}
       ${card("Organization size", `<p class="muted">Size sets review schedules and which HHS goals are shown. Change it any time.</p><div class="sizes">${Object.entries(window.SIZES).map(([k, s]) => `<label class="size ${k === cur ? "on" : ""}"><input type="radio" name="sizeset" data-size="${k}" value="${k}" ${k === cur ? "checked" : ""}><b>${s.label}</b><span>${esc(s.who)}</span></label>`).join("")}</div>
         <table class="t"><thead><tr><th>Schedule</th>${Object.values(window.SIZES).map((s) => `<th>${s.label}</th>`).join("")}</tr></thead><tbody>
         ${[["Third-party access review", (s) => s.tpReview + " days"], ["Phishing simulation", (s) => s.phish + " days"], ["Incident response exercise", (s) => s.tabletop + " days"], ["Critical vendor reassessment", (s) => s.vendor.critical + " days"], ["High-risk vendor reassessment", (s) => s.vendor.high + " days"], ["HHS performance goals", (s) => (s.enhanced ? "Essential + enhanced" : "Essential")], ["Department views", (s) => (s.depts ? "Yes" : "No")]]
           .map(([l, f]) => `<tr><td>${l}</td>${Object.values(window.SIZES).map((s) => `<td>${f(s)}</td>`).join("")}</tr>`).join("")}</tbody></table>`)}
       ${card("Organization details", `<form class="form" data-details>${[["practice", "Organization name", S.practice.name], ["privacy", "Privacy Officer", ""], ["security", "Security Officer", ""], ["phone", "Phone", ""], ["address", "Address", ""], ["effective", "Policy effective date", ""]]
         .map(([k, l, ph]) => `<label>${l}<input name="${k}" value="${esc(d[k] || "")}" placeholder="${esc(ph)}"></label>`).join("")}<div class="actions"><button class="btn">Save details</button><span id="saved" class="muted"></span></div></form><small class="muted">These fill in every template and the audit report.</small>`)}
-      ${card("Your data", `<p>Everything is stored in this browser only. Export a backup file regularly, and import it on another computer.</p>
-        <div class="actions"><button class="btn" id="export">Export backup (JSON)</button><label class="btn ghost">Import backup<input type="file" id="import" accept="application/json" hidden></label></div>
-        <hr><div class="actions"><button class="btn ghost" id="reset">Reload sample data</button><button class="btn ghost red" id="blank">Start with an empty workspace</button><button class="btn ghost" id="rerun">Run setup again</button></div>
-        <p class="note">This is a demo with no login. Don't enter patient information.</p>`)}`;
+      ${card("Your data", `<p>${CLOUD ? `Saved to ${esc(backend.org.name)}'s shared workspace. Export a backup file regularly.` : "Everything is stored in this browser only. Export a backup file regularly, and import it on another computer."}</p>
+        <div class="actions"><span class="ro-ok"><button class="btn" id="export">Export backup (JSON)</button></span>${ADMIN ? `<label class="btn ghost">Import backup<input type="file" id="import" accept="application/json" hidden></label>` : ""}</div>
+        ${ADMIN ? `<hr><div class="actions"><button class="btn ghost" id="reset">Reload sample data</button><button class="btn ghost red" id="blank">Start with an empty workspace</button><button class="btn ghost" id="rerun">Run setup again</button></div>` : ""}
+        <p class="note">${CLOUD ? "Don't enter patient information unless your Supabase plan includes a signed BAA." : "This is a demo with no login. Don't enter patient information."}</p>`)}`;
     }
   };
   const ALIAS = { controls: "security", incidents: "ir" };
@@ -737,7 +744,7 @@
     const ad = state.adopted[t.id];
     return `<p class="noprint"><a href="#templates">← All templates</a></p>
     <div class="doc-head"><div><h1>${esc(t.title)}</h1><p class="muted">${esc(t.category)} · ${esc(t.cfr.join(", "))} · Version ${window.TEMPLATE_VERSION} · Content reviewed ${fmt(t.lastReviewed)}</p></div>
-      <div class="actions"><button class="btn" data-dl="doc">Download Word</button><button class="btn ghost" data-dl="md">Download Markdown</button><button class="btn ghost" onclick="print()">Print</button>
+      <div class="actions ro-ok"><button class="btn" data-dl="doc">Download Word</button><button class="btn ghost" data-dl="md">Download Markdown</button><button class="btn ghost" onclick="print()">Print</button>
       <button class="btn ${ad ? "ghost" : ""}" data-adopt="${t.id}">${ad ? `Adopted ${fmt(ad)} · undo` : "Mark as adopted"}</button></div></div>
     ${t.reviewBecause.map((u) => `<p class="alert"><b>Review recommended:</b> a final rule affecting this template was published after its last review: <a href="${safeUrl(u.url)}" target="_blank" rel="noopener">${esc(u.title)}</a> (${fmt(u.date)}).</p>`).join("")}
     ${t.watch.map((u) => `<p class="note"><b>Proposed change to watch:</b> <a href="${safeUrl(u.url)}" target="_blank" rel="noopener">${esc(u.title)}</a> (${fmt(u.date)}). Not yet in force.</p>`).join("")}
@@ -786,7 +793,7 @@
   function render() {
     let [route, sub] = (location.hash.slice(1) || "dashboard").split("/");
     route = ALIAS[route] || route;
-    if (!state.profile.setupDone && route !== "settings") route = "setup";
+    if (!state.profile.setupDone && route !== "settings") route = RO ? "waiting" : "setup";
     const view = views[route] ? route : "dashboard";
     document.body.classList.toggle("is-setup", view === "setup");
     const m = model();
@@ -795,7 +802,8 @@
       const ar = a.dataset.area && m.areas.find((x) => x.id === a.dataset.area);
       const dot = a.querySelector(".dot"); if (dot) dot.className = "dot " + (ar ? ar.status : "");
     });
-    $("#view").innerHTML = views[view](m, sub);
+    $("#view").innerHTML = (RO && view !== "waiting" ? `<p class="note ro-note">You have view-only access. An admin can change your role in Settings.</p>` : "") + views[view](m, sub);
+    if (RO) $("#view").querySelectorAll("input, select, textarea, button").forEach((el) => { if (!el.closest(".ro-ok")) el.disabled = true; });
     $("#today").textContent = new Date().toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric", year: "numeric", timeZone: S.practice.timezone });
     $("#practice").textContent = `${orgName()} · ${SZ().label}`;
     $("#tbadge").textContent = m.tmpl.filter((t) => t.reviewBecause.length).length || "";
@@ -804,12 +812,14 @@
     if (s) s.addEventListener("input", () => document.querySelectorAll(".tcard").forEach((c) => { c.hidden = !c.dataset.search.includes(s.value.toLowerCase().trim()); }));
     const ed = $("form.edit") || $(".card.focus"); if (ed) ed.scrollIntoView({ block: "center" });
     document.body.classList.remove("nav-open");
+    if (CLOUD) backend.afterRender(view);
   }
   const commit = () => { save(); render(); };
   const changedAssets = () => { if (state.sra.completed) state.sra.assetsChanged = true; };
 
   document.addEventListener("change", (e) => {
     const t = e.target;
+    if (RO && t.id !== "onlymine") return;
     if (t.dataset.seg) {
       const [kind, a, b] = t.dataset.seg.split(":");
       if (kind === "ans") { state.assets.find((x) => x.id === a).answers[b] = t.value; changedAssets(); }
@@ -825,12 +835,15 @@
     else if (t.name === "size" || t.name === "start") { t.closest(".sizes").querySelectorAll(".size").forEach((l) => l.classList.toggle("on", l.contains(t))); }
     else if (t.id === "onlymine") { ui.onlyMine = t.checked; render(); }
     else if (t.id === "import" && t.files[0]) {
-      t.files[0].text().then((txt) => { const d = JSON.parse(txt); if (d.v !== 3) throw 0; state = d; commit(); alert("Backup imported."); }).catch(() => alert("That file isn't a valid backup."));
+      t.files[0].text().then((txt) => { const d = JSON.parse(txt); if (d.v !== 3) throw 0; state = d; commit(); if (CLOUD) backend.log("backup_imported"); alert("Backup imported."); }).catch(() => alert("That file isn't a valid backup."));
     }
   });
 
   document.addEventListener("submit", (e) => {
-    const f = e.target; e.preventDefault();
+    const f = e.target;
+    if (f.closest("[data-auth]") || f.closest("#cloud-account") || f.closest("#cloud-users")) return;
+    e.preventDefault();
+    if (RO) return;
     const fd = new FormData(f);
     if (f.dataset.form) {
       const coll = f.dataset.form, rec = {};
@@ -891,12 +904,12 @@
     else if (d.adopt) { if (state.adopted[d.adopt]) delete state.adopted[d.adopt]; else state.adopted[d.adopt] = TODAY; commit(); }
     else if (b.id === "live") liveCheck();
     else if (b.id === "export") download(`greenlink-backup-${TODAY}.json`, new Blob([JSON.stringify(state, null, 1)], { type: "application/json" }));
-    else if (b.id === "reset" && confirm("Replace everything with the sample data?")) { const size = state.profile.size; state = seedState(); state.profile = { size, setupDone: true }; commit(); }
-    else if (b.id === "blank" && confirm("Clear everything and start with an empty workspace? Export a backup first if you need one.")) { state = emptyState(state.profile.size); commit(); location.hash = "#sra"; }
+    else if (b.id === "reset" && confirm("Replace everything with the sample data?")) { const size = state.profile.size; state = seedState(); state.profile = { size, setupDone: true }; commit(); if (CLOUD) backend.log("workspace_reset", "sample data"); }
+    else if (b.id === "blank" && confirm("Clear everything and start with an empty workspace? Export a backup first if you need one.")) { state = emptyState(state.profile.size); commit(); if (CLOUD) backend.log("workspace_reset", "empty"); location.hash = "#sra"; }
     else if (b.id === "rerun") { state.profile.setupDone = false; save(); location.hash = "#setup"; render(); }
   });
   window.addEventListener("hashchange", () => { ui.editing = null; ui.assessing = null; render(); scrollTo(0, 0); });
 
   render();
   loadUpdates();
-})();
+};
