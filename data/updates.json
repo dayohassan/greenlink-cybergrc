@@ -1,10 +1,10 @@
 {
-  "fetchedAt": "2026-12-28T21:28:45.938Z",
+  "fetchedAt": "2026-12-29T18:48:34.308Z",
   "sources": {
     "regulatory": "Federal Register API, documents affecting 45 CFR Parts 160 and 164 (HIPAA)",
     "security": "CISA Known Exploited Vulnerabilities catalog, last 120 days, products common in medical practices"
   },
-  "kevCatalogVersion": "2026.12.28",
+  "kevCatalogVersion": "2026.12.29",
   "regulatory": [
     {
       "id": "2026-23429",
