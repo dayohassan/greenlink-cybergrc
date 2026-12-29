@@ -4,31 +4,45 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Greenlink CyberGRC · HIPAA compliance dashboard</title>
-<meta name="description" content="HIPAA compliance and security dashboard for small healthcare practices, with a healthcare compliance template library and live regulatory and vulnerability updates.">
+<meta name="description" content="HIPAA compliance and security program for small, medium and large hospitals and clinics, with a healthcare compliance template library and live regulatory and vulnerability updates.">
 <meta name="robots" content="noindex">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 <div class="demo">Demo with sample data. Do not enter patient information (PHI). Changes are saved only in this browser.</div>
 <header class="top">
-  <div class="brand"><span class="logo">G</span><div><b>Greenlink CyberGRC</b><small id="practice"></small></div></div>
+  <div class="brand"><button id="menu" class="menu" aria-label="Menu">☰</button><span class="logo">G</span><div><b>Greenlink CyberGRC</b><small id="practice"></small></div></div>
   <div class="meta"><span id="today"></span><a class="btn ghost small" href="#settings">Data &amp; settings</a></div>
 </header>
-<nav class="tabs" aria-label="Sections">
-  <a href="#dashboard">Dashboard</a>
+<div class="shell">
+<nav class="side" aria-label="Sections">
+  <a href="#dashboard">Program overview</a>
+  <h3>Assess</h3>
   <a href="#sra">Risk analysis</a>
-  <a href="#controls">Controls</a>
-  <a href="#risks">Risks &amp; tasks</a>
-  <a href="#vendors">Vendors &amp; BAAs</a>
-  <a href="#workforce">Workforce</a>
-  <a href="#access">Access requests</a>
-  <a href="#incidents">Incidents</a>
+  <a href="#risks">Risks &amp; remediation</a>
+  <h3>HIPAA rules</h3>
+  <a href="#security" data-area="security"><i class="dot"></i>Security Rule</a>
+  <a href="#privacy" data-area="privacy"><i class="dot"></i>Privacy Rule</a>
+  <a href="#access">Right of access</a>
+  <h3>Vendors</h3>
+  <a href="#vendors" data-area="baa"><i class="dot"></i>BAA management</a>
+  <a href="#vassess" data-area="vassess"><i class="dot"></i>Vendor assessments</a>
+  <a href="#tpaccess" data-area="tpaccess"><i class="dot"></i>Third-party ePHI access</a>
+  <h3>Protect</h3>
+  <a href="#ransomware" data-area="ransomware"><i class="dot"></i>Ransomware &amp; phishing</a>
+  <a href="#vulns" data-area="vulns"><i class="dot"></i>Vulnerabilities <span id="vbadge" class="count red-bg"></span></a>
+  <a href="#ai" data-area="ai"><i class="dot"></i>AI tools &amp; PHI</a>
+  <h3>People &amp; response</h3>
+  <a href="#workforce" data-area="awareness"><i class="dot"></i>Security awareness</a>
+  <a href="#ir" data-area="ir"><i class="dot"></i>Incident response</a>
+  <h3>Prove it</h3>
+  <a href="#audit" data-area="audit"><i class="dot"></i>Audit &amp; evidence</a>
   <a href="#templates">Templates <span id="tbadge" class="count"></span></a>
-  <a href="#updates">Updates <span id="abadge" class="count red-bg"></span></a>
-  <a href="#audit">Audit report</a>
+  <a href="#updates">Live updates</a>
   <a href="#settings">Settings</a>
 </nav>
 <main id="view"></main>
+</div>
 <footer>Greenlink CyberGRC · Sources: Federal Register API, CISA KEV catalog · Not legal advice</footer>
 <script src="js/data.js"></script>
 <script src="js/templates.js"></script>

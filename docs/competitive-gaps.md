@@ -1,4 +1,4 @@
-# Competitive gap analysis: HIPAA compliance software for clinics
+# Competitive gap analysis: HIPAA compliance software for clinics and hospitals
 
 Research date: December 2026. Sources are listed at the end. Vendor pricing and features change often; verify before quoting.
 
@@ -31,14 +31,21 @@ Research date: December 2026. Sources are listed at the end. Vendor pricing and 
 | 11 | **Templates need heavy customization; not "turnkey"** | Reddit: "Don't expect any of them to be truly turnkey" | Practice details fill every template; 22 templates; templates flagged when a new final rule is published. |
 | 12 | **No mapping to HHS's own security goals** | HHS 405(d) Cybersecurity Performance Goals are increasingly referenced | Controls mapped to the **10 essential HHS CPGs** with met/partly/not met. |
 | 13 | **Data lock-in** | Common SaaS concern | Export and import a full backup file. |
+| 14 | **One size for everyone**: small-practice tools are too thin for hospitals, enterprise tools are too heavy and costly for clinics | Clearwater and SOC 2 platforms priced for large organizations; small-practice tools lack vendor and vulnerability depth | **Size profiles** (small, medium, large) set review schedules, show the enhanced HHS goals and department views for hospitals, from one interface. |
+| 15 | **Vendor risk stops at the BAA**: few tools assess vendor security or track vendor remote access, the entry point in many hospital ransomware attacks | HHS and AHA guidance on third-party risk; Change Healthcare attack | **Vendor security assessments** by risk tier with reassessment dates, and a **third-party ePHI access register** (MFA, named logins, review dates, end dates). |
+| 16 | **No view of AI tools that touch PHI** | Staff pasting PHI into consumer chatbots; ambient scribes adopted faster than policy | **AI tools inventory** with BAA, organization accounts, no-training and approval checks, an AI acceptable use policy and an "AI tool disclosure" incident type. |
+| 17 | **Vulnerabilities tracked outside the compliance record** | Compliance tools have no remediation deadlines; scanners have no HIPAA context | **Vulnerability register** combining exploited-vulnerability alerts and scan findings, with fix deadlines and expiring risk acceptances feeding the risk register and audit report. |
+| 18 | **Incident response is a policy, not a practised capability** | OCR settlements cite missing contingency testing | **Readiness checklist, team roster and tabletop exercise log** on a size-based schedule, with a ready-to-run exercise kit. |
+| 19 | **Evidence scattered across drives** | Auditors ask for dated documents | **Evidence register** linked to each audit item; items older than 12 months are flagged stale. |
+| 20 | **Phishing results not connected to compliance** | Separate products for simulation and HIPAA training | **Phishing campaign log** feeding awareness and ransomware scores. |
 
 ## Still missing (roadmap)
 Competitors include these, and Greenlink does not yet:
 - **Real accounts, roles and a secure backend.** Required before any practice uses it. The demo stores data in the browser only.
 - **Integrations** that pull MFA, device and encryption status automatically (Microsoft 365, Google Workspace, device management).
-- **Staff training delivery** (videos, quizzes, certificates) and policy acknowledgments by each employee.
+- **Staff training delivery** (videos, quizzes, certificates). Acknowledgment dates are tracked, but staff can't sign in to acknowledge yet.
 - **OIG / state exclusion screening** of staff and vendors (LEIE).
-- **Phishing simulation, dark web credential monitoring, vulnerability scanning.**
+- **Sending phishing simulations and running vulnerability scans** (results can be recorded, but not generated), and dark web credential monitoring.
 - **Expert review / virtual compliance officer** service (Medcurity, Compliancy Group and Live Compliance sell this).
 - **OSHA and other frameworks** (SOC 2, NIST CSF, HITRUST).
 

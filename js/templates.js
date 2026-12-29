@@ -506,5 +506,88 @@ body: `# Right of Access Procedure
 | Request # | Date received | How received | Format | Due (30 days) | Extended to | Fulfilled |
 |---|---|---|---|---|---|---|
 | | | | | | | |`
+},
+{
+id: "ai-policy", title: "AI Tools Acceptable Use Policy (PHI)", category: "Security Rule", rule: "security,privacy",
+cfr: ["45 CFR 164.308(b)", "45 CFR 164.502(e)", "45 CFR 164.308(a)(1)"], lastReviewed: "2026-12-29",
+summary: "Stops staff from pasting patient information into AI tools that have no BAA. Sets the approval process for AI scribes, chatbots and coding assistants.",
+body: `# AI Tools Acceptable Use Policy
+**[Practice Name]** · Effective [Effective Date] · Owners: [Privacy Officer] and [Security Officer]
+
+## Purpose
+AI tools can save time, but typing or uploading patient information into a tool without the right agreements is a disclosure of PHI. This policy sets which AI tools may be used and how.
+
+## Rules for all workforce members
+1. **Never enter PHI** (names, dates, record numbers, images, notes or anything that could identify a patient) into an AI tool that is not on the approved list below.
+2. Use only your organization account for approved tools. Personal or free accounts are never allowed for work involving PHI.
+3. Check AI output before it goes into a record or to a patient. You remain responsible for what you sign or send.
+4. Report any accidental entry of PHI into an unapproved tool to the [Privacy Officer] the same day. It will be assessed as a possible breach.
+
+## Approval before use
+An AI tool may be used with PHI only when all of these are true:
+- A Business Associate Agreement is signed with the vendor.
+- The vendor confirms in writing that your data is not used to train its models, and states how long data is kept.
+- It is an enterprise or business account with single sign-on and MFA.
+- It was added to the AI tools inventory and the security risk analysis, and approved by the [Security Officer].
+
+## Approved AI tools
+| Tool | Approved use | Departments | BAA signed | Review date |
+|---|---|---|---|---|
+| | | | | |
+
+## Monitoring
+AI tools in use are reviewed at least yearly. Web filtering may block unapproved AI sites on organization devices. Violations are handled under the Sanctions Policy.`
+},
+{
+id: "third-party-access", title: "Third-Party Remote Access Policy", category: "Vendor", rule: "security",
+cfr: ["45 CFR 164.308(a)(4)", "45 CFR 164.312(d)", "45 CFR 164.308(b)"], lastReviewed: "2026-12-29",
+summary: "Rules for vendors and contractors who connect to systems holding ePHI: named accounts, MFA, least privilege, logging and regular reviews.",
+body: `# Third-Party Remote Access Policy
+**[Practice Name]** · Owner: [Security Officer]
+
+## Requirements for every outside party with access to ePHI
+1. A signed BAA (or a documented reason one is not needed) before access is granted.
+2. **Named accounts only.** Shared vendor logins are not allowed.
+3. **MFA on every connection**, including vendor remote support tools and VPNs.
+4. Least privilege: access only to the systems and data the vendor needs.
+5. Access is turned off when not in use, or approved per session for high-risk systems.
+6. Sessions are logged, and logs are kept for at least 6 years where they support HIPAA documentation.
+7. Access ends on the contract end date, or immediately when the vendor reports staff changes.
+
+## Reviews
+The [Security Officer] reviews every third-party account on a set schedule (at least every 180 days for small organizations, 90 days for medium and 30 days for large ones) and records the review date.
+
+## Access register
+| Vendor | System | Method | Accounts | MFA | Last review | Expires |
+|---|---|---|---|---|---|---|
+| | | | | | | |`
+},
+{
+id: "ir-tabletop", title: "Incident Response Tabletop Exercise Kit", category: "Security Rule", rule: "security,breach",
+cfr: ["45 CFR 164.308(a)(6)", "45 CFR 164.308(a)(7)(ii)(D)"], lastReviewed: "2026-12-29",
+summary: "A ready-to-run 60-minute ransomware exercise with discussion questions, roles and an after-action record. Exercises are evidence that the incident plan works.",
+body: `# Incident Response Tabletop Exercise
+**[Practice Name]** · Facilitator: [Security Officer] · Date: ________
+
+## Scenario: ransomware on a Monday morning
+1. **8:05** Front desk reports that the EHR will not open. Several screens show a ransom note.
+2. **8:20** IT finds that file shares and the backup server are encrypted too.
+3. **9:00** A news reporter calls asking about a cyberattack.
+4. **Day 2** The attackers post a sample of patient records online.
+
+## Questions to discuss
+- Who leads the response, and who can order systems to be disconnected?
+- How do clinics keep seeing patients? Where are the paper downtime forms?
+- Who calls the cyber insurer, outside counsel and the FBI, and what are their numbers?
+- Is this a reportable breach? Who decides, and what are the notification deadlines?
+- Which backups are offline, and how long will a full restore take?
+- Who speaks to staff, patients and the media?
+
+## After-action record
+| Gap found | Fix | Owner | Due |
+|---|---|---|---|
+| | | | |
+
+Participants: ________  Signed: [Security Officer]`
 }
 ];
