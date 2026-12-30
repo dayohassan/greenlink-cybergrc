@@ -1,10 +1,10 @@
 {
-  "fetchedAt": "2026-12-29T18:48:34.308Z",
+  "fetchedAt": "2026-12-30T23:11:51.372Z",
   "sources": {
     "regulatory": "Federal Register API, documents affecting 45 CFR Parts 160 and 164 (HIPAA)",
     "security": "CISA Known Exploited Vulnerabilities catalog, last 120 days, products common in medical practices"
   },
-  "kevCatalogVersion": "2026.12.29",
+  "kevCatalogVersion": "2026.12.30",
   "regulatory": [
     {
       "id": "2026-23429",
@@ -191,6 +191,16 @@
     }
   ],
   "security": [
+    {
+      "cve": "CVE-2026-149566",
+      "added": "2026-12-30",
+      "vendor": "Broadcom",
+      "product": "VMware vCenter",
+      "name": "Broadcom VMware vCenter OS Command Injection Vulnerability",
+      "description": "Broadcom VMware vCenter contains an OS command injection vulnerability in the sendmail workflow that allows an authenticated attacker with administrative privileges and network access to execute arbitrary commands on vCenter.",
+      "ransomware": false,
+      "link": "https://support.broadcom.com/web/ecx/support-content-notification/-/external/content/SecurityAdvisories/0/39937"
+    },
     {
       "cve": "CVE-2026-152654",
       "added": "2026-12-28",
@@ -578,16 +588,6 @@
       "product": "Connect Secure",
       "name": "Ivanti Connect Secure Generation of Predictable Numbers or Identifiers Vulnerability",
       "description": "Ivanti Connect Secure contains a generation of predictable numbers or identifiers vulnerability that allows a remote authenticated attacker to upload files with attacker-controlled content to a known location on disk. This vulnerability can be chained with CVE-2026-104935 and CVE-2026-111357.",
-      "ransomware": false,
-      "link": "https://hub.ivanti.com/s/article/Security-Advisory-Ivanti-Connect-Secure-CVE-2026-104935?language=en_US"
-    },
-    {
-      "cve": "CVE-2026-111357",
-      "added": "2026-10-30",
-      "vendor": "Ivanti",
-      "product": "Connect Secure",
-      "name": "Ivanti Connect Secure Missing Authentication for Critical Function Vulnerability",
-      "description": "Ivanti Connect Secure contains a missing authentication for critical function vulnerability that could allow a local authenticated attacker to escalate their privileges. This vulnerability can be chained with CVE-2026-104935 and CVE-2026-118527.",
       "ransomware": false,
       "link": "https://hub.ivanti.com/s/article/Security-Advisory-Ivanti-Connect-Secure-CVE-2026-104935?language=en_US"
     }
