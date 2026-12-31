@@ -185,8 +185,12 @@
     document.body.classList.toggle("readonly", role === "viewer");
     const demo = $(".demo");
     if (demo) demo.textContent = "Don't enter patient information (PHI) unless your Supabase plan includes a signed BAA.";
-    $(".meta").insertAdjacentHTML("afterbegin", `<span id="savestate" class="savestate">${ws.updated_by_email ? "Last saved by " + esc(ws.updated_by_email) : ""}</span>
-      <span class="userchip" title="${esc(user.email)}">${esc(user.email)} · ${ROLES[role]}</span>${multi ? `<button class="btn ghost small" data-a="switchorg">Switch organization</button>` : ""}<button class="btn ghost small" data-a="signout">Sign out</button>`);
+    const initials = esc(user.email.slice(0, 1).toUpperCase());
+    $(".meta").innerHTML = `<span id="savestate" class="savestate">${ws.updated_by_email ? "Last saved by " + esc(ws.updated_by_email) : ""}</span>
+      <div class="acct"><button class="textlink acctbtn" data-a="acct" aria-haspopup="true"><span class="avatar">${initials}</span>Account<span class="chev" aria-hidden="true">⌄</span></button>
+        <div class="ddpanel right"><div class="acctinfo"><b>${esc(user.email)}</b><small>${ROLES[role]} · ${esc(org.name)}</small></div>
+          <a href="#settings"><span>Settings</span></a>${multi ? `<button class="ddlink" data-a="switchorg">Switch organization</button>` : ""}<button class="ddlink" data-a="signout">Sign out</button></div></div>
+      <a class="btn pill" href="#audit">Audit report</a>`;
     cleanUrl();
     started = true;
     window.startGreenlink(backend);
@@ -323,6 +327,7 @@
     else if (a === "signup") show.signup();
     else if (a === "forgot") show.forgot();
     else if (a === "signout") signOut();
+    else if (a === "acct") { e.stopPropagation(); b.parentElement.classList.toggle("open"); }
     else if (a === "stay") banner("");
     else if (a === "reload") location.reload();
     else if (a === "recheck") start(false);

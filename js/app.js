@@ -797,14 +797,21 @@ window.startGreenlink = (backend) => {
     const view = views[route] ? route : "dashboard";
     document.body.classList.toggle("is-setup", view === "setup");
     const m = model();
-    document.querySelectorAll("nav.side a").forEach((a) => {
+    document.querySelectorAll("nav.mainnav a").forEach((a) => {
       a.classList.toggle("active", a.getAttribute("href") === "#" + view);
       const ar = a.dataset.area && m.areas.find((x) => x.id === a.dataset.area);
       const dot = a.querySelector(".dot"); if (dot) dot.className = "dot " + (ar ? ar.status : "");
     });
     $("#view").innerHTML = (RO && view !== "waiting" ? `<p class="note ro-note">You have view-only access. An admin can change your role in Settings.</p>` : "") + views[view](m, sub);
     if (RO) $("#view").querySelectorAll("input, select, textarea, button").forEach((el) => { if (!el.closest(".ro-ok")) el.disabled = true; });
-    $("#today").textContent = new Date().toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric", year: "numeric", timeZone: S.practice.timezone });
+    // Each dropdown shows its worst area status and is highlighted when it holds the current page.
+    const rank = { risk: 3, work: 2, good: 1 };
+    document.querySelectorAll("nav.mainnav .dd").forEach((g) => {
+      const worst = [...g.querySelectorAll(".dot")].map((d) => d.className.replace("dot", "").trim()).filter((s) => rank[s]).sort((x, y) => rank[y] - rank[x])[0];
+      g.querySelector(".gdot").className = "gdot " + (worst || "");
+      g.classList.toggle("active", !!g.querySelector("a.active"));
+      g.classList.remove("open"); g.querySelector(".navbtn").setAttribute("aria-expanded", "false");
+    });
     $("#practice").textContent = `${orgName()} · ${SZ().label}`;
     $("#tbadge").textContent = m.tmpl.filter((t) => t.reviewBecause.length).length || "";
     $("#vbadge").textContent = m.vLate.length || "";
@@ -877,7 +884,12 @@ window.startGreenlink = (backend) => {
   document.addEventListener("click", (e) => {
     const b = e.target.closest("button"); if (!b) return;
     const d = b.dataset;
-    if (b.id === "menu") { document.body.classList.toggle("nav-open"); return; }
+    if (b.id === "menu") { b.setAttribute("aria-expanded", String(document.body.classList.toggle("nav-open"))); return; }
+    if (b.classList.contains("navbtn")) {
+      const g = b.parentElement, open = !g.classList.contains("open");
+      document.querySelectorAll("nav.mainnav .dd.open").forEach((x) => { x.classList.remove("open"); x.querySelector(".navbtn").setAttribute("aria-expanded", "false"); });
+      g.classList.toggle("open", open); b.setAttribute("aria-expanded", String(open)); return;
+    }
     if (d.add) { ui.editing = { coll: d.add, id: null }; render(); }
     else if (d.addev) { ui.editing = { coll: "evidence", id: null, preset: { item: d.addev, date: TODAY } }; render(); }
     else if (d.edit) { const [coll, id] = d.edit.split(":"); ui.editing = { coll, id }; render(); }
@@ -908,6 +920,8 @@ window.startGreenlink = (backend) => {
     else if (b.id === "blank" && confirm("Clear everything and start with an empty workspace? Export a backup first if you need one.")) { state = emptyState(state.profile.size); commit(); if (CLOUD) backend.log("workspace_reset", "empty"); location.hash = "#sra"; }
     else if (b.id === "rerun") { state.profile.setupDone = false; save(); location.hash = "#setup"; render(); }
   });
+  document.addEventListener("click", (e) => { if (!e.target.closest("nav.mainnav .dd, .acct")) document.querySelectorAll(".dd.open, .acct.open").forEach((x) => x.classList.remove("open")); });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") document.querySelectorAll(".dd.open, .acct.open").forEach((x) => x.classList.remove("open")); });
   window.addEventListener("hashchange", () => { ui.editing = null; ui.assessing = null; render(); scrollTo(0, 0); });
 
   render();

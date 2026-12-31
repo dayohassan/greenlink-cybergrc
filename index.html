@@ -10,39 +10,49 @@
 </head>
 <body>
 <div class="demo">Demo with sample data. Do not enter patient information (PHI). Changes are saved only in this browser.</div>
-<header class="top">
-  <div class="brand"><button id="menu" class="menu" aria-label="Menu">☰</button><span class="logo">G</span><div><b>Greenlink CyberGRC</b><small id="practice"></small></div></div>
-  <div class="meta"><span id="today"></span><a class="btn ghost small" href="#settings">Data &amp; settings</a></div>
+<header class="topbar">
+  <a class="brand" href="#dashboard"><span class="logo">G</span><span><b>Greenlink <em>CyberGRC</em></b><small id="practice"></small></span></a>
+  <nav class="mainnav" aria-label="Sections">
+    <a class="navlink" href="#dashboard">Program overview</a>
+    <div class="dd"><button class="navbtn" aria-expanded="false" aria-haspopup="true">Assess<i class="gdot"></i><span class="chev" aria-hidden="true">⌄</span></button>
+      <div class="ddpanel">
+        <a href="#sra"><i class="dot none"></i><span>Risk analysis</span></a>
+        <a href="#risks"><i class="dot none"></i><span>Risks &amp; remediation</span></a>
+      </div></div>
+    <div class="dd"><button class="navbtn" aria-expanded="false" aria-haspopup="true">HIPAA rules<i class="gdot"></i><span class="chev" aria-hidden="true">⌄</span></button>
+      <div class="ddpanel">
+        <a href="#security" data-area="security"><i class="dot"></i><span>Security Rule</span></a>
+        <a href="#privacy" data-area="privacy"><i class="dot"></i><span>Privacy Rule</span></a>
+        <a href="#access"><i class="dot none"></i><span>Right of access</span></a>
+      </div></div>
+    <div class="dd"><button class="navbtn" aria-expanded="false" aria-haspopup="true">Vendors<i class="gdot"></i><span class="chev" aria-hidden="true">⌄</span></button>
+      <div class="ddpanel">
+        <a href="#vendors" data-area="baa"><i class="dot"></i><span>BAA management</span></a>
+        <a href="#vassess" data-area="vassess"><i class="dot"></i><span>Vendor assessments</span></a>
+        <a href="#tpaccess" data-area="tpaccess"><i class="dot"></i><span>Third-party ePHI access</span></a>
+      </div></div>
+    <div class="dd"><button class="navbtn" aria-expanded="false" aria-haspopup="true">Protect<i class="gdot"></i><span class="chev" aria-hidden="true">⌄</span></button>
+      <div class="ddpanel">
+        <a href="#ransomware" data-area="ransomware"><i class="dot"></i><span>Ransomware &amp; phishing</span></a>
+        <a href="#vulns" data-area="vulns"><i class="dot"></i><span>Vulnerabilities</span> <span id="vbadge" class="count red-bg"></span></a>
+        <a href="#ai" data-area="ai"><i class="dot"></i><span>AI tools &amp; PHI</span></a>
+      </div></div>
+    <div class="dd"><button class="navbtn" aria-expanded="false" aria-haspopup="true">People<i class="gdot"></i><span class="chev" aria-hidden="true">⌄</span></button>
+      <div class="ddpanel">
+        <a href="#workforce" data-area="awareness"><i class="dot"></i><span>Security awareness</span></a>
+        <a href="#ir" data-area="ir"><i class="dot"></i><span>Incident response</span></a>
+      </div></div>
+    <div class="dd"><button class="navbtn" aria-expanded="false" aria-haspopup="true">Prove it<i class="gdot"></i><span class="chev" aria-hidden="true">⌄</span></button>
+      <div class="ddpanel">
+        <a href="#audit" data-area="audit"><i class="dot"></i><span>Audit &amp; evidence</span></a>
+        <a href="#templates"><i class="dot none"></i><span>Templates</span> <span id="tbadge" class="count"></span></a>
+        <a href="#updates"><i class="dot none"></i><span>Live updates</span></a>
+      </div></div>
+  </nav>
+  <div class="meta"><a class="textlink" href="#settings">Settings</a><a class="btn pill" href="#audit">Audit report</a></div>
+  <button id="menu" class="menu" aria-label="Menu" aria-expanded="false">☰</button>
 </header>
-<div class="shell">
-<nav class="side" aria-label="Sections">
-  <a href="#dashboard">Program overview</a>
-  <h3>Assess</h3>
-  <a href="#sra">Risk analysis</a>
-  <a href="#risks">Risks &amp; remediation</a>
-  <h3>HIPAA rules</h3>
-  <a href="#security" data-area="security"><i class="dot"></i>Security Rule</a>
-  <a href="#privacy" data-area="privacy"><i class="dot"></i>Privacy Rule</a>
-  <a href="#access">Right of access</a>
-  <h3>Vendors</h3>
-  <a href="#vendors" data-area="baa"><i class="dot"></i>BAA management</a>
-  <a href="#vassess" data-area="vassess"><i class="dot"></i>Vendor assessments</a>
-  <a href="#tpaccess" data-area="tpaccess"><i class="dot"></i>Third-party ePHI access</a>
-  <h3>Protect</h3>
-  <a href="#ransomware" data-area="ransomware"><i class="dot"></i>Ransomware &amp; phishing</a>
-  <a href="#vulns" data-area="vulns"><i class="dot"></i>Vulnerabilities <span id="vbadge" class="count red-bg"></span></a>
-  <a href="#ai" data-area="ai"><i class="dot"></i>AI tools &amp; PHI</a>
-  <h3>People &amp; response</h3>
-  <a href="#workforce" data-area="awareness"><i class="dot"></i>Security awareness</a>
-  <a href="#ir" data-area="ir"><i class="dot"></i>Incident response</a>
-  <h3>Prove it</h3>
-  <a href="#audit" data-area="audit"><i class="dot"></i>Audit &amp; evidence</a>
-  <a href="#templates">Templates <span id="tbadge" class="count"></span></a>
-  <a href="#updates">Live updates</a>
-  <a href="#settings">Settings</a>
-</nav>
 <main id="view"></main>
-</div>
 <footer>Greenlink CyberGRC · Sources: Federal Register API, CISA KEV catalog · Not legal advice</footer>
 <script src="js/data.js"></script>
 <script src="js/templates.js"></script>
