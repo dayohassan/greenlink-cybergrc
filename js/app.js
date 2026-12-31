@@ -528,20 +528,70 @@ window.startGreenlink = (backend) => {
       </form></div>`;
     },
 
+    help(m) {
+      const ar = (id) => m.areas.find((x) => x.id === id);
+      const path = [
+        ["Set up your organization", "Size, officers and contact details. These fill every template.", "settings", state.profile.setupDone],
+        ["Do the security risk analysis", "List every system that holds patient data and answer the questions. HIPAA requires this in writing.", "sra", !!state.sra.completed],
+        ["Plan fixes for high risks", "Give each high risk an owner and a due date.", "risks", !m.highUnplanned.length && m.risks.length > 0],
+        ["Cover your vendors", "Collect signed BAAs and check how vendors reach your systems.", "vendors", ar("baa").status === "good"],
+        ["Train your staff", "Record training, policy sign-offs and a phishing test.", "workforce", ar("awareness").status === "good"],
+        ["Prepare for an audit", "Attach evidence for each item an HHS auditor asks for, then print the report.", "audit", ar("audit").status === "good"]
+      ];
+      const tasks = [["Add a vendor or BAA", "vendors"], ["Add a system or software", "sra"], ["Record a security incident", "ir"], ["Log a patient records request", "access"], ["Record staff training", "workforce"], ["Run a phishing test result", "ransomware"], ["Download a policy template", "templates"], ["Print the audit report", "audit"], ["Invite a colleague", "settings"], ["Export a backup", "settings"]];
+      const terms = [["PHI / ePHI", "Protected health information: anything that identifies a patient and relates to their health or care. ePHI is the electronic form."],
+        ["Covered entity", "A health plan, clearinghouse or provider that bills electronically. HIPAA applies to you directly."],
+        ["Business associate & BAA", "A vendor that handles PHI for you. HIPAA requires a signed Business Associate Agreement before they get access."],
+        ["Risk analysis (SRA)", "A written review of where ePHI is stored and what could go wrong. OCR asks for it in almost every investigation."],
+        ["OCR", "The HHS Office for Civil Rights, which investigates complaints and breaches and issues fines."],
+        ["Minimum necessary", "Use or share only the patient information a task needs."],
+        ["MFA", "Multi-factor authentication: a password plus a second step such as an app code."],
+        ["KEV", "CISA's list of Known Exploited Vulnerabilities: software flaws attackers are using right now. Fix these first."],
+        ["Breach", "Unauthorized use or disclosure of PHI. Affected patients must be notified within 60 days, and HHS too."],
+        ["HHS performance goals (CPGs)", "HHS's recommended cybersecurity practices for healthcare, in essential and enhanced levels."]];
+      const links = [["HHS: HIPAA Security Rule", "https://www.hhs.gov/hipaa/for-professionals/security/index.html"], ["HHS: HIPAA Privacy Rule", "https://www.hhs.gov/hipaa/for-professionals/privacy/index.html"], ["HHS Security Risk Assessment Tool", "https://www.healthit.gov/topic/privacy-security-and-hipaa/security-risk-assessment-tool"], ["HHS healthcare cybersecurity performance goals", "https://hhscyber.hhs.gov/performance-goals.html"], ["CISA Known Exploited Vulnerabilities", "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"], ["Report a breach to HHS", "https://ocrportal.hhs.gov/ocr/breach/"]];
+      const done = path.filter((p) => p[3]).length;
+      return `<div class="phead"><div><h1>Help</h1><p class="lead">How Greenlink works, where to find things, and what the terms mean.</p></div></div>
+      ${card(`Getting started <small class="muted">${done} of ${path.length} done</small>`, `<ol class="steps path">${path.map(([t, d, h, ok], i) => `<li class="${ok ? "done" : ""}"><a href="#${h}"><span class="num">${ok ? "✓" : i + 1}</span><span><b>${t}</b><small>${d}</small></span><span class="go" aria-hidden="true">→</span></a></li>`).join("")}</ol>`, "wide")}
+      <div class="grid">
+        ${card("Where do I…?", `<ul class="rows">${tasks.map(([t, h]) => `<li><a href="#${h}">${t}</a><span class="muted">→</span></li>`).join("")}</ul>`)}
+        ${card("Common questions", `<dl class="faq">
+          <dt>Where is my information saved?</dt><dd>${CLOUD ? "In your organization's shared workspace. Everyone you invite sees the same data, and each change is saved within a second." : "Only in this browser. Export a backup from Settings regularly; clearing the browser deletes it."}</dd>
+          <dt>Can I enter patient information?</dt><dd>No. Use reference numbers for incidents and record requests. Greenlink tracks your program, not patients.</dd>
+          <dt>How is the score worked out?</dt><dd>Each of the 11 areas scores 0 to 100% from what you've recorded. "Partly" answers count as half. Program health is their average.</dd>
+          <dt>What should I do first?</dt><dd>Follow the steps on the Program overview from the top. They're ordered by what HHS investigators ask for first.</dd>
+          <dt>Is this legal advice?</dt><dd>No. It organizes your program against HIPAA and HHS guidance. Have counsel review policies before you adopt them.</dd></dl>`)}
+        ${card("Official resources", `<ul class="rows">${links.map(([t, u]) => `<li><a href="${u}" target="_blank" rel="noopener">${t}</a><span class="muted">↗</span></li>`).join("")}</ul>`)}
+      </div>
+      ${card("Terms used in Greenlink", `<dl class="glossary">${terms.map(([t, d]) => `<div><dt>${t}</dt><dd>${d}</dd></div>`).join("")}</dl>`, "wide")}`;
+    },
+
     dashboard(m) {
       const doneSteps = m.steps.filter((s) => s.done).length, todo = m.steps.filter((s) => !s.done);
       const rule = updates.regulatory.find((u) => u.type === "Rule");
+      const first = todo[0], sec = m.areas.find((x) => x.id === "security");
+      const partly = m.secControls.length - m.pass - m.fail;
+      const hour = new Date().getHours();
+      const hello = hour < 12 ? "Good morning" : hour < 18 ? "Good afternoon" : "Good evening";
       return `
-      <div class="phead"><div><h1>HIPAA program</h1><p class="lead">${esc(orgName())} · ${badge("muted", SZ().label + " organization")} · ${esc(SZ().who)}</p></div>
-        <div class="pscore ${m.health >= 85 ? "good" : m.health >= 60 ? "work" : "risk"}"><strong>${m.health}%</strong><span>Program health</span><small>Average of the 11 areas below</small></div></div>
+      <section class="hero ${m.health >= 85 ? "good" : m.health >= 60 ? "work" : "risk"}">
+        <div class="hero-main"><p class="eyebrow">${hello} · ${esc(orgName())} · ${esc(SZ().label)} organization</p>
+          <h1>Your HIPAA program is ${m.health}% in place</h1>
+          ${first ? `<p class="lead">${plural(todo.length, "step")} left. Most important right now:</p>
+          <a class="hero-step" href="#${first.href}"><b>${esc(first.text)}</b><small>${esc(first.why)}</small></a>
+          <div class="actions"><a class="btn big" href="#${first.href}">Start this step →</a><a class="btn ghost big" href="#audit">View audit report</a></div>`
+          : `<p class="lead">Every step on the list is done. Keep reviews on schedule and re-run the risk analysis yearly.</p><div class="actions"><a class="btn big" href="#audit">View audit report</a></div>`}
+        </div>
+        <div class="hero-ring" style="--p:${m.health}"><strong>${m.health}%</strong><span>Program health</span><small>Average of the 11 areas below</small></div>
+      </section>
       <div class="kpis">
-        <a class="kpi" href="#security"><span>Security Rule safeguards</span><strong>${m.score}%</strong><em>${m.pass} of ${m.secControls.length} in place · ${m.fail} failing</em>${meter(m.score)}</a>
+        <a class="kpi" href="#security"><span>Security Rule safeguards</span><strong>${sec.score}%</strong><em>${m.pass} in place${partly ? ` · ${partly} partly` : ""} · ${m.fail} missing</em>${meter(sec.score)}</a>
         <a class="kpi" href="#audit"><span>Audit readiness</span><strong>${m.readiness}%</strong><em>${m.audit.filter((a) => a.status === "Ready").length} of ${m.audit.length} OCR requests ready</em>${meter(m.readiness)}</a>
         <a class="kpi" href="#risks"><span>Risk level</span><strong>${m.riskLevel}</strong><em>${m.risks.filter((r) => r.level === "High").length} high risks · ${m.highUnplanned.length} without a plan</em></a>
         <a class="kpi" href="#risks"><span>Open tasks</span><strong>${m.open.length}</strong><em class="${m.overdue.length ? "red" : ""}">${m.overdue.length} overdue</em></a>
       </div>
-      ${card(`Your next steps <small class="muted">${doneSteps} of ${m.steps.length} done · in the order that matters most</small>`, todo.length ? `<ol class="steps">${todo.slice(0, 6).map((s) => `<li><a href="#${s.href}"><span class="tick"></span><span><b>${esc(s.text)}</b><small>${esc(s.why)}</small></span></a></li>`).join("")}</ol>${todo.length > 6 ? `<small class="muted">${todo.length - 6} more after these.</small>` : ""}` : `<p>Everything on the list is done. Keep reviews on schedule.</p>`, "wide")}
-      <h2 class="section">Program areas</h2>
+      ${todo.length > 1 ? card(`Then do these <small class="muted">${doneSteps} of ${m.steps.length} done · in the order regulators look at first</small>`, `<ol class="steps">${todo.slice(1, 7).map((s, i) => `<li><a href="#${s.href}"><span class="num">${i + 2}</span><span><b>${esc(s.text)}</b><small>${esc(s.why)}</small></span><span class="go" aria-hidden="true">→</span></a></li>`).join("")}</ol>${todo.length > 7 ? `<small class="muted">${todo.length - 7} more after these.</small>` : ""}`, "wide") : ""}
+      <h2 class="section">Program areas <small class="muted">Click any area to work on it</small></h2>
       <div class="areas">${m.areas.map((a) => `<a class="area ${a.status}" href="#${a.href}"><div class="ahead"><b>${esc(a.name)}</b><span class="ascore">${a.score}%</span></div>${meter(a.score)}<small>${esc(a.metric)}</small><p>${a.status === "good" ? "✓ " : "→ "}${esc(a.issue)}</p></a>`).join("")}</div>
       <div class="grid">
         ${card("Upcoming deadlines", `<ul class="rows">${m.deadlines.filter((d) => until(d.date) <= 30).slice(0, 8).map((d) => `<li><div><a href="#${d.href}"><b>${esc(d.title)}</b></a><small>${fmt(d.date)}</small></div>${dayBadge(until(d.date))}</li>`).join("") || "<li>Nothing due in the next 30 days.</li>"}</ul>`)}
@@ -684,7 +734,7 @@ window.startGreenlink = (backend) => {
         <form class="form inline" data-prepared><label>Prepared by<input name="by" value="${esc(state.prepared?.by || state.details.privacy || "")}" required></label><button class="btn ghost">Record sign-off</button></form></div>
       ${form("evidence")}
       <article class="doc report"><h2>${esc(orgName())}: HIPAA compliance evidence summary</h2>
-        <p class="muted">Generated ${fmt(TODAY)}${state.prepared ? ` · Signed off by ${esc(state.prepared.by)} on ${fmt(state.prepared.date)}` : ""} · Program health ${m.health}% · Security Rule safeguards ${m.score}% · Risk level ${m.riskLevel}</p>
+        <p class="muted">Generated ${fmt(TODAY)}${state.prepared ? ` · Signed off by ${esc(state.prepared.by)} on ${fmt(state.prepared.date)}` : ""} · Program health ${m.health}% · Security Rule safeguards ${m.areas.find((x) => x.id === "security").score}% · Risk level ${m.riskLevel}</p>
         <table><thead><tr><th>#</th><th>Document requested</th><th>Records</th><th>Evidence on file</th><th>Status</th></tr></thead><tbody>
         ${m.audit.map((a, i) => `<tr><td>${i + 1}</td><td><a href="#${a.href}">${esc(a.item)}</a></td><td>${esc(a.detail)}</td><td>${a.ev.map((e) => `<div>${esc(e.title)}<small class="muted block">${esc(e.location || "")} · ${fmt(e.date)}${ago(e.date) > 365 ? " (older than 12 months)" : ""}</small></div>`).join("") || '<span class="muted">None</span>'}<button class="link noprint" data-addev="${a.id}">+ Add evidence</button></td><td>${badge(a.status)}</td></tr>`).join("")}</tbody></table>
         <h3>Adopted policies and procedures</h3><ul>${Object.entries(state.adopted).sort().map(([id, d]) => { const t = T.find((x) => x.id === id); return t ? `<li>${esc(t.title)}: adopted ${fmt(d)}</li>` : ""; }).join("") || "<li>None yet</li>"}</ul>
@@ -790,6 +840,7 @@ window.startGreenlink = (backend) => {
   }
 
   /* ================= routing & events ================= */
+  let lastView = null;
   function render() {
     let [route, sub] = (location.hash.slice(1) || "dashboard").split("/");
     route = ALIAS[route] || route;
@@ -802,6 +853,7 @@ window.startGreenlink = (backend) => {
       const ar = a.dataset.area && m.areas.find((x) => x.id === a.dataset.area);
       const dot = a.querySelector(".dot"); if (dot) dot.className = "dot " + (ar ? ar.status : "");
     });
+    if (view !== lastView) { window.scrollTo(0, 0); lastView = view; }
     $("#view").innerHTML = (RO && view !== "waiting" ? `<p class="note ro-note">You have view-only access. An admin can change your role in Settings.</p>` : "") + views[view](m, sub);
     if (RO) $("#view").querySelectorAll("input, select, textarea, button").forEach((el) => { if (!el.closest(".ro-ok")) el.disabled = true; });
     // Each dropdown shows its worst area status and is highlighted when it holds the current page.

@@ -31,6 +31,19 @@
   const urlError = new URLSearchParams(HASH.slice(1)).get("error_description");
   const fromLink = /access_token/.test(HASH), recoveryLink = /type=recovery/.test(HASH);
 
+  // "Explore the demo" from the sign-in page: the browser-only sample, never mixed with the shared workspace.
+  const SITE0 = location.origin + location.pathname;
+  if (fromLink || urlError) sessionStorage.removeItem("greenlink-demo");
+  if (sessionStorage.getItem("greenlink-demo")) {
+    const d = $(".demo");
+    if (d) d.innerHTML = `You're exploring the demo with sample data, saved only in this browser. Don't enter patient information. <button class="link light" id="exitdemo">Exit demo and sign in</button>`;
+    $(".topbar .meta").insertAdjacentHTML("afterbegin", `<button class="textlink" id="demosignin">Sign in</button>`);
+    const exit = () => { sessionStorage.removeItem("greenlink-demo"); location.replace(SITE0); };
+    $("#exitdemo").addEventListener("click", exit); $("#demosignin").addEventListener("click", exit);
+    window.startGreenlink(null);
+    return;
+  }
+
   { const d = $(".demo"); if (d) d.textContent = "Sign in to continue. Don't enter patient information (PHI) unless your Supabase plan includes a signed BAA."; }
 
   const sb = window.supabase.createClient(CFG.supabaseUrl, CFG.supabaseKey, {
@@ -41,9 +54,13 @@
   const cleanUrl = () => { if (/access_token|error_description|type=/.test(location.hash)) history.replaceState(null, "", SITE + "#dashboard"); };
 
   /* ---------- screens ---------- */
-  function screen(title, body, foot = "") {
+  const PITCH = `<div class="pitch"><p class="eyebrow">HIPAA compliance for clinics and hospitals</p>
+      <h2>Run your whole HIPAA program in one place, with the next step always clear</h2>
+      <ul class="ticks"><li>Tells you what to fix first, in the order HHS investigators check</li><li>Risk analysis, BAAs, vendors, ransomware defenses, staff training and incident response</li><li>Healthcare policy templates and daily HIPAA rule and exploited-vulnerability alerts</li><li>Audit evidence ready when OCR asks</li></ul>
+      <div class="pitch-demo"><button class="btn pill light" data-a="demo">Explore the demo →</button><small>No account needed. Sample data, saved only in your browser.</small></div></div>`;
+  function screen(title, body, foot = "", pitch = false) {
     document.body.classList.add("is-auth");
-    view().innerHTML = `<div class="auth"><div class="auth-card"><h1>${title}</h1>${body}${foot ? `<div class="auth-foot">${foot}</div>` : ""}</div></div>`;
+    view().innerHTML = `<div class="auth${pitch ? " landing" : ""}">${pitch ? PITCH : ""}<div class="auth-card"><h1>${title}</h1>${body}${foot ? `<div class="auth-foot">${foot}</div>` : ""}</div></div>`;
     const first = $("#view input:not([type=hidden])"); if (first) first.focus();
   }
   const msg = (text, kind = "bad") => { const m = $("#authmsg"); if (m) { m.className = "authmsg " + kind; m.textContent = text; } };
@@ -55,7 +72,7 @@
     signin(text, kind) {
       screen("Sign in to Greenlink CyberGRC", `<p class="authmsg ${kind || (text ? "bad" : "")}" id="authmsg">${esc(text || "")}</p>
         <form data-auth="signin" class="auth-form"><label>Work email<input type="email" name="email" required autocomplete="username"></label>${pwField()}<button class="btn big">Sign in</button></form>`,
-        `<button class="link" data-a="forgot">Forgot password?</button> · New here? <button class="link" data-a="signup">Create an account</button>`);
+        `<button class="link" data-a="forgot">Forgot password?</button> · New here? <button class="link" data-a="signup">Create an account</button>`, true);
     },
     signup() {
       screen("Create your account", `<p class="muted">Use your work email. If your organization already uses Greenlink, an admin must invite this address first; you'll join automatically.</p><p class="authmsg" id="authmsg"></p>
@@ -323,6 +340,7 @@
   document.addEventListener("click", async (e) => {
     const b = e.target.closest("[data-a]"); if (!b || b.tagName === "SELECT" || b.type === "checkbox") return;
     const a = b.dataset.a;
+    if (a === "demo") { sessionStorage.setItem("greenlink-demo", "1"); location.replace(SITE + "#dashboard"); location.reload(); return; }
     if (a === "signin") show.signin();
     else if (a === "signup") show.signup();
     else if (a === "forgot") show.forgot();
